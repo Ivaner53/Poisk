@@ -1,0 +1,41 @@
+import java.util.Arrays;
+import java.util.Random;
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("Условие: искомое число - минимальное число массива, делящееся на 21 и являющееся произведением двух других чисел данного массива.");
+        int[] massiveSize = new int [1000];
+        Random randomMassive = new Random();
+        System.out.print("Элементы массива: ");
+        for (int i = 0; i < 1000; i++) {
+            massiveSize[i] = randomMassive.nextInt(10000);
+        }
+        System.out.println(Arrays.toString(massiveSize));
+        int min21 = massiveSize[0];
+        int min7 = massiveSize[0];
+        int min3 = massiveSize[0];
+        int min  = massiveSize[0];
+        for (int i = 0; i < massiveSize.length; i++) {
+            if (massiveSize[i] % 21 == 0 && massiveSize[i] != 0 && massiveSize[i] < min21) {
+                min21 = massiveSize[i];
+            }
+            if (massiveSize[i] % 7 == 0 && massiveSize[i] != 0 && massiveSize[i] < min7) {
+                min7 = massiveSize[i];
+            }
+            if (massiveSize[i] % 3 == 0 && massiveSize[i] != 0 && massiveSize[i] < min3) {
+                min3 = massiveSize[i];
+            }
+            if (massiveSize[i] < min) {
+                min = massiveSize[i];
+            }
+        }
+        System.out.println("Минимальное число, кратное 21: " +min21);
+        System.out.println("Минимальное число, кратное 7: " +min7);
+        System.out.println("Минимальное число, кратное 3: " +min3);
+        System.out.println("Минимальное число: " +min);
+        if (min21 == min3 * min7) {
+            System.out.println("Ответ: " +min21);
+        } else {
+            System.out.println(-1);
+        }
+    }
+}
